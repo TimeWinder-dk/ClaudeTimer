@@ -6,3 +6,8 @@ obj/
 artifacts/
 *.user
 *.suo
+
+# macOS
+macos/.build/
+macos/build/
+.DS_Store

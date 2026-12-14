@@ -33,6 +33,22 @@ Data hentes fra Claudes OAuth usage-endpoint. API-data opdateres hvert femte
 minut; nedtællingerne opdateres lokalt hvert sekund. Ved et passeret
 `resets_at` forsøger appen at hente det nye vindue efter få sekunder.
 
+## macOS
+
+`macos/` er en native SwiftUI-udgave til menulinjen (macOS 14+). Den viser de samme
+grænser, nedtællinger og prognoser og finder selv Claude Code-loginet i nøgleringen
+(også kontiene i `~/.claude-accounts`) samt Codex' ChatGPT-login. Som Windows-appen
+læser den kun tokens og fornyer dem aldrig.
+
+```bash
+./macos/build-app.sh --install   # bygger og installerer i ~/Applications, kræver Xcode
+cd macos && swift test           # tests
+cd macos && swift run ClaudeTimerCheck   # fejlsøgning: viser fundne konti og forbrug
+```
+
+Appen er ad hoc-signeret og ikke notariseret, så den er beregnet til at blive bygget lokalt.
+"Start ved login" slås til under tandhjulet i appen.
+
 ## Installér
 
 Hent den nyeste [release](https://github.com/TimeWinder-dk/ClaudeTimer/releases)
